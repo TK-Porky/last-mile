@@ -1,0 +1,50 @@
+[gd_scene load_steps=9 format=3 uid="uid://hqx2svigx02w"]
+
+[ext_resource type="Script" uid="uid://gcvday613p2y" path="res://scripts/player/player.gd" id="1_8afob"]
+[ext_resource type="Script" uid="uid://b7d3dxl077gsj" path="res://scripts/player/StateMachine.gd" id="2_gmlin"]
+[ext_resource type="Script" uid="uid://b01hqidhgagcv" path="res://scripts/player/CameraController.gd" id="2_lvxji"]
+[ext_resource type="Script" uid="uid://bv4hm7mb1plie" path="res://scripts/player/movementStates/Idle.gd" id="4_p47bc"]
+[ext_resource type="Script" uid="uid://c0xk00yk7p74s" path="res://scripts/player/movementStates/Walking.gd" id="5_75vfm"]
+[ext_resource type="PackedScene" uid="uid://b7uu1aomtad6i" path="res://scenes/ui.tscn" id="6_75vfm"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x7p2l"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_8afob"]
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_8afob")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_x7p2l")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_8afob")
+
+[node name="CameraController" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55322266, 0)
+script = ExtResource("2_lvxji")
+
+[node name="Camera3D" type="Camera3D" parent="CameraController"]
+
+[node name="InteractionRaycast" type="RayCast3D" parent="CameraController/Camera3D"]
+unique_name_in_owner = true
+target_position = Vector3(0, 0, -3)
+
+[node name="Flashlight" type="SpotLight3D" parent="CameraController/Camera3D"]
+unique_name_in_owner = true
+visible = false
+spot_range = 8.0
+spot_attenuation = 2.0
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_gmlin")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("4_p47bc")
+
+[node name="Walking" type="Node" parent="StateMachine"]
+script = ExtResource("5_75vfm")
+metadata/_custom_type_script = "uid://dgbc1jcafo3es"
+
+[node name="UI" parent="." instance=ExtResource("6_75vfm")]

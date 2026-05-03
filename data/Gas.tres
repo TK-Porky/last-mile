@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://dp302wpgm15jg"]
+
+[ext_resource type="Script" uid="uid://82hgtpx828yy" path="res://resources/ItemData.gd" id="1_xywyq"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_xywyq"]
+size = Vector2(32, 32)
+
+[resource]
+script = ExtResource("1_xywyq")
+id = "gas"
+label = "Gas Can"
+icon = SubResource("PlaceholderTexture2D_xywyq")
+description = "can be used to store and fill fuel."
+metadata/_custom_type_script = "uid://82hgtpx828yy"
